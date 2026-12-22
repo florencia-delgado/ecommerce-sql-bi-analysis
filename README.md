@@ -1,5 +1,7 @@
 # E-commerce sales analysis with SQL + BI-style KPIs
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/florencia-delgado/ecommerce-sql-bi-analysis/blob/main/ecommerce_sql_bi_analysis.ipynb)
+
 **Question:** How is this online retailer's revenue evolving, which products and customers drive it, how many customers come back, and which customer segments deserve attention?
 
 ## Data
@@ -11,7 +13,7 @@
 - Cleaning: removed cancellations, non-positive quantity/price rows, duplicates, rows without customer ID, and administrative stock codes (POST, M, fees) so product rankings contain real products. **776,629 rows kept (72.8%)**: 36,644 orders, 5,861 customers, 4,625 products, 41 countries, **£17.07M revenue**.
 - Loaded into SQLite as `fact_sales` + `dim_product` + `dim_customer`.
 - Seven documented SQL queries in [`sql/queries.sql`](sql/queries.sql): monthly revenue with month-over-month growth (`LAG` window function), top products/customers (joins), repeat-customer rate (CTE), revenue share by country (`SUM() OVER ()`), RFM segmentation (`NTILE` scoring), and cohort analysis (CTE + join).
-- KPI dashboard charts in `charts/`, a Power BI-ready cleaned CSV sample in `data/`, and DAX measure definitions in [`DAX_measures.md`](DAX_measures.md).
+- KPI dashboard charts in `charts/`, a Power BI-ready cleaned CSV sample written to `data/` when the notebook runs (not committed to the repo), and DAX measure definitions in [`DAX_measures.md`](DAX_measures.md).
 
 ## Key results
 
@@ -32,7 +34,7 @@ pip install -r requirements.txt
 jupyter notebook ecommerce_sql_bi_analysis.ipynb
 ```
 
-Run all cells; data downloads automatically, the SQLite database is built in `data/`, queries run from `sql/queries.sql`, and charts are written to `charts/`. For Power BI, import `data/powerbi_sales_clean_sample.csv` (100k-row sample; rerun the notebook for the full cleaned data) and recreate the measures in `DAX_measures.md`.
+In Google Colab, open the badge above and run all cells (no install needed; the SQL file is fetched automatically if missing). Locally: run all cells; data downloads automatically, the SQLite database is built in `data/`, queries run from `sql/queries.sql`, and charts are written to `charts/`. For Power BI, run the notebook first to generate `data/powerbi_sales_clean_sample.csv` (100k-row sample), then import it and recreate the measures in `DAX_measures.md`.
 
 ## Limitations
 
